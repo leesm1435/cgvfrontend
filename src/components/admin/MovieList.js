@@ -46,6 +46,19 @@ function MovieList() {
     loadData();
   }, []);
 
+  // 삭제
+  const deleteData = (no) => {
+    if (window.confirm('정말로 삭제하시겠습니까?')) {
+      axios
+        .delete(`https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/notice/${no}`)
+        .then(() => {
+          alert('공지사항이 삭제되었습니다.');
+          loadData();
+        })
+        .catch((err) => console.log(err));
+    }
+  };
+
   return (
     <>
       <section className='movie_list'>
@@ -94,7 +107,10 @@ function MovieList() {
 
                 &nbsp;
 
-                <button className='btn notice_delete_btn'>
+                <button 
+                  className='btn notice_delete_btn'
+                  onClick={() => deleteData(movie.no)}
+                >
                   삭제
                 </button>
               </li>
