@@ -1,0 +1,249 @@
+
+@charset "utf-8";
+
+.stores_page {
+  width: 100%;
+  padding: var(--tab-space-top) 0 100px;
+  background: #f7f7f7;
+
+  > h1 {
+    display: none;
+  } // h1
+
+  > .storesPage_wrap {
+    width: 1200px;
+    margin: 0 auto;
+
+    > .storesPage_top {
+      width: 100%;
+
+      > ul {
+        display: flex;
+        justify-content: center;
+        border-bottom: 1px solid #ddd;
+        padding: 0;
+        background: #fff;
+
+        > li {
+          position: relative;
+          width: 33.333%;
+          text-align: center;
+          height: 60px;
+          list-style: none;
+          transition: background 0.3s;
+
+          &:first-child {
+            background: var(--main-color);
+
+            > a {
+              color: #fff;
+            } // a
+
+            &::after {
+              content: "";
+              position: absolute;
+              bottom: -1px;
+              left: 0;
+              width: 100%;
+              height: 4px;
+              background: var(--tab-border-color);
+            } // &::after
+          } // &:first-child
+
+          > a {
+            display: block;
+            line-height: 60px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #222;
+            transition: color 0.3s;
+          } // a
+
+          &:not(:first-child):hover {
+            background: #f1f1f1;
+
+            > a {
+              color: var(--main-color);
+            } // a
+          } // &:not(:first-child):hover
+        } // li
+      } // ul
+
+      // PC 및 태블릿 배너
+      > .storesPage_banner {
+        display: block;
+        width: 100%;
+        margin: 45px 0;
+
+        > img {
+          width: 100%;
+          display: block;
+          transition: filter 0.3s;
+
+          &:hover {
+            filter: brightness(0.96);
+          } // &:hover
+        } // img
+      } // .storesPage_banner
+
+      // 모바일 배너
+      > .storesPage_mbanner {
+        display: none;
+        width: 100%;
+        margin: var(--tab-space-bottom) 0;
+
+        > img {
+          width: 100%;
+          display: block;
+        } // img
+      } // .storesPage_mbanner
+
+    } // .storesPage_top
+
+    > .storesPage_list {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 35px 22px;
+      padding: 0;
+      list-style: none;
+
+      > li {
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+
+        &:hover {
+          transform: translateY(-7px);
+          border-color: var(--main-color);
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        } // &:hover
+      } // li
+    } // .storesPage_list
+
+    > button {
+      width: 100%;
+      height: 60px;
+      margin-top: 50px;
+      background: var(--main-color);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+    } // button
+
+  } // .storesPage_wrap
+} // .stores_page
+
+
+// 태블릿
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  .stores_page {
+    padding: var(--tab-space-top) 0 70px;
+
+    > .storesPage_wrap {
+      width: 94%;
+
+      > .storesPage_top {
+
+        > ul {
+          > li {
+            height: 55px;
+
+            > a {
+              line-height: 55px;
+              font-size: 1rem;
+            } // a
+          } // li
+        } // ul
+
+        > .storesPage_banner {
+          margin: 35px 0;
+        } // .storesPage_banner
+
+      } // .storesPage_top
+
+      > .storesPage_list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px 15px;
+      } // .storesPage_list
+
+      > button {
+        height: 55px;
+        margin-top: 40px;
+        font-size: 1rem;
+      } // button
+
+    } // .storesPage_wrap
+  } // .stores_page
+
+} // 태블릿
+
+
+// 모바일
+@media (max-width: 767px) {
+
+  .stores_page {
+    padding: var(--tab-space-top) 0 40px;
+
+    > .storesPage_wrap {
+      width: 92%;
+
+      > .storesPage_top {
+
+        > ul {
+          border-bottom: 1px solid #ddd;
+
+          > li {
+            height: 48px;
+
+            > a {
+              line-height: 48px;
+              font-size: 0.875rem;
+            } // a
+          } // li
+        } // ul
+
+        // PC 배너 숨기기
+        > .storesPage_banner {
+          display: none;
+        } // .storesPage_banner
+
+        // 모바일 배너 보이기
+        > .storesPage_mbanner {
+          display: block;
+          margin: var(--tab-space-bottom) 0;
+        } // .storesPage_mbanner
+
+      } // .storesPage_top
+
+      > .storesPage_list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 12px;
+
+        > li {
+          border-radius: 5px;
+
+          &:hover {
+            transform: none;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+          } // &:hover
+        } // li
+      } // .storesPage_list
+
+      > button {
+        height: 45px;
+        margin-top: 30px;
+        font-size: 1rem;
+        border-radius: 6px;
+      } // button
+
+    } // .storesPage_wrap
+  } // .stores_page
+
+} // 모바일

@@ -1,0 +1,193 @@
+@charset "utf-8";
+
+@mixin testbox($c){
+  background-color: $c;
+  border: 1px dotted #333;
+}
+
+
+//////////////////////출력 서식 start
+.AdminTheaters{
+  padding-left: 10%;
+  width: 90%;
+  text-align: center;
+  margin: 50px 0px 20px 0px;
+  > h1 {
+    font-size: 40px;
+    font-weight: bold;
+  } // h1
+
+  > .table_top {
+    width: 90%;
+    margin: 10px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    > input {
+      width: 300px; height: 40px;
+    } // input
+
+    > .newTheater {
+      display: inline-block;
+      text-align: center;
+      line-height: 50px;
+      width: 200px; height: 50px;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: bold;
+      background: var(--main-color);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    } // newTheater
+  } // table_top
+
+  > table {
+    width: 90%;
+    margin: 50px auto 50px auto;
+    > caption {display: none;} // caption
+    > thead {
+      border: 1px solid #333;
+      > tr {
+        > th {
+          height: 40px;
+          line-height: 40px;
+          background: #333;
+          color: #fff;
+          border-left: 1px solid #fff;
+          box-sizing: border-box;
+          &:first-child {
+            width: 5%;
+            border-left: 1px solid #333;
+          } // first-child
+          &:nth-of-type(2) { width: 8%; }
+          &:nth-of-type(3) { width: 15%; }
+          &:nth-of-type(4) { width: 30%; }
+          &:nth-of-type(5) { width: 12%; }
+          &:nth-of-type(6) { width: 8%; }
+          &:nth-of-type(7) { width: 6%; }
+          &:last-of-type {
+            width: 16%;
+            border-right: 1px solid #333;
+          }
+        } // th
+      } // tr
+    } // thead
+
+    > tbody {
+      border: 1px solid #333;
+      box-sizing: border-box;
+      > tr {
+        > td {
+          height: 40px;
+          line-height: 40px;
+          border: 1px solid #000;
+
+          > .btn {
+            height: 30px;
+            line-height: 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+          }
+        } // td
+      } // tr
+    } // tbody
+  } // table
+} // AdminTheaters
+
+.theater_update_btn {
+  background: #333;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+.theater_delete_btn {
+  background-color: #E63238;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+///////////////// 출력 서식 end
+
+///////////////// 입력 서식 start
+.TheaterInput{
+  margin-left: 10%;
+  height: 100vh;
+  >a{
+    display: block;
+    padding-top: 30px;
+    width: 600px;
+    margin: 0 auto;
+    // @include testbox(orange);
+  }
+  .inputHolder{
+    margin: 10px auto;
+    width:600px;
+    label{
+      width: 20%;
+      height: 30px;
+    }
+    input, select{
+      text-indent: 10px;
+      width: 600px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid #999;
+      margin: 5px 0;
+    }
+    select{
+      text-indent: 0;
+      text-align: center;
+      width: 602px;
+      font-size: 18px;
+      font-weight: 500;
+      height: 32px;
+      option:first-child{
+        display: none;
+      }
+      option{
+        font-size: 20px;
+      }
+    }
+  }
+  legend{
+    width: 600px;
+    padding: 30px 0 30px 0;
+    margin: 0 auto;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  button[type=submit]{
+    // @include testbox(red);
+    display: block;
+    width: 600px;
+    height: 30px;
+    color: #fff;
+    border: none;
+    background-color: var(--main-color);
+    margin: 15px auto;
+    cursor: pointer;
+  }
+}
+.pagination{
+  width: 350px;
+  margin: 0 auto;
+  padding-left: 10%;
+  display: flex;
+}
+.pageBtn{
+  padding: 10px;
+  margin: 0 3px;
+  color:#E63238;
+  background-color: #fff;
+  font-size: 16px;
+  &.on{
+    background-color:#E63238 !important;
+    color: #fff;
+    
+  }
+}

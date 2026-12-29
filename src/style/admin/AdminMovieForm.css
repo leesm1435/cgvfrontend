@@ -1,0 +1,109 @@
+.AdminMovieAdd {
+  padding-left: 10%;
+  width: 90%;
+  text-align: center;
+  margin: 50px 0px 20px 0px;
+}
+.AdminMovieAdd main > h1 {
+  font-size: 40px;
+  font-weight: bold;
+}
+.AdminMovieAdd main .movie-form {
+  margin: 50px auto 0;
+  width: 800px;
+  text-align: left;
+}
+.AdminMovieAdd main .movie-form label {
+  font-size: 20px;
+  display: block;
+  margin: 10px 0px;
+}
+.AdminMovieAdd main .movie-form .poster-box {
+  width: 160px;
+  height: 220px;
+  margin-bottom: 20px;
+  background: #d9d9d9;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.AdminMovieAdd main .movie-form .poster-box img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.AdminMovieAdd main .movie-form .poster-box .poster-empty {
+  width: 100%;
+  height: 100%;
+  background: #d9d9d9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #888;
+  font-size: 14px;
+}
+.AdminMovieAdd main .movie-form .file-input-row {
+  margin-bottom: 20px;
+}
+.AdminMovieAdd main .movie-form .file-input-row .file-btn {
+  display: inline-block;
+  font-size: 14px;
+  margin: 0 10px 0 0;
+  padding: 6px 12px;
+  background: #333;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.AdminMovieAdd main .movie-form .file-input-row .file-name {
+  font-size: 14px;
+}
+.AdminMovieAdd main .movie-form .form-group {
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+}
+.AdminMovieAdd main .movie-form .form-group input,
+.AdminMovieAdd main .movie-form .form-group select {
+  width: 100%;
+  height: 40px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+.AdminMovieAdd main .movie-form .form-group textarea {
+  width: 100%;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+.AdminMovieAdd main .movie-form .form-group .chip-group {
+  margin: 0 0 20px;
+}
+.AdminMovieAdd main .movie-form .form-group .chip-group button {
+  width: 120px;
+  height: 40px;
+  margin: 5px;
+  background: #fff;
+  border: 1px solid #333;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.AdminMovieAdd main .movie-form .form-group .chip-group button.active {
+  background: var(--main-color);
+  border-color: var(--main-color);
+  color: #fff;
+}
+.AdminMovieAdd main .movie-form .submit-btn {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 10px;
+  background: var(--main-color);
+  color: #fff;
+  margin-bottom: 30px;
+  font-size: 18px;
+  cursor: pointer;
+}/*# sourceMappingURL=AdminMovieForm.css.map */

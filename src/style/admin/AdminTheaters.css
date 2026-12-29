@@ -1,0 +1,187 @@
+.AdminTheaters {
+  padding-left: 10%;
+  width: 90%;
+  text-align: center;
+  margin: 50px 0px 20px 0px;
+}
+.AdminTheaters > h1 {
+  font-size: 40px;
+  font-weight: bold;
+}
+.AdminTheaters > .table_top {
+  width: 90%;
+  margin: 10px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.AdminTheaters > .table_top > input {
+  width: 300px;
+  height: 40px;
+}
+.AdminTheaters > .table_top > .newTheater {
+  display: inline-block;
+  text-align: center;
+  line-height: 50px;
+  width: 200px;
+  height: 50px;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+  background: var(--main-color);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.AdminTheaters > table {
+  width: 90%;
+  margin: 50px auto 50px auto;
+}
+.AdminTheaters > table > caption {
+  display: none;
+}
+.AdminTheaters > table > thead {
+  border: 1px solid #333;
+}
+.AdminTheaters > table > thead > tr > th {
+  height: 40px;
+  line-height: 40px;
+  background: #333;
+  color: #fff;
+  border-left: 1px solid #fff;
+  box-sizing: border-box;
+}
+.AdminTheaters > table > thead > tr > th:first-child {
+  width: 5%;
+  border-left: 1px solid #333;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(2) {
+  width: 8%;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(3) {
+  width: 15%;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(4) {
+  width: 30%;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(5) {
+  width: 12%;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(6) {
+  width: 8%;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(7) {
+  width: 6%;
+}
+.AdminTheaters > table > thead > tr > th:last-of-type {
+  width: 16%;
+  border-right: 1px solid #333;
+}
+.AdminTheaters > table > tbody {
+  border: 1px solid #333;
+  box-sizing: border-box;
+}
+.AdminTheaters > table > tbody > tr > td {
+  height: 40px;
+  line-height: 40px;
+  border: 1px solid #000;
+}
+.AdminTheaters > table > tbody > tr > td > .btn {
+  height: 30px;
+  line-height: 30px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.theater_update_btn {
+  background: #333;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.theater_delete_btn {
+  background-color: #E63238;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.TheaterInput {
+  margin-left: 10%;
+  height: 100vh;
+}
+.TheaterInput > a {
+  display: block;
+  padding-top: 30px;
+  width: 600px;
+  margin: 0 auto;
+}
+.TheaterInput .inputHolder {
+  margin: 10px auto;
+  width: 600px;
+}
+.TheaterInput .inputHolder label {
+  width: 20%;
+  height: 30px;
+}
+.TheaterInput .inputHolder input, .TheaterInput .inputHolder select {
+  text-indent: 10px;
+  width: 600px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #999;
+  margin: 5px 0;
+}
+.TheaterInput .inputHolder select {
+  text-indent: 0;
+  text-align: center;
+  width: 602px;
+  font-size: 18px;
+  font-weight: 500;
+  height: 32px;
+}
+.TheaterInput .inputHolder select option:first-child {
+  display: none;
+}
+.TheaterInput .inputHolder select option {
+  font-size: 20px;
+}
+.TheaterInput legend {
+  width: 600px;
+  padding: 30px 0 30px 0;
+  margin: 0 auto;
+  font-size: 24px;
+  font-weight: bold;
+}
+.TheaterInput button[type=submit] {
+  display: block;
+  width: 600px;
+  height: 30px;
+  color: #fff;
+  border: none;
+  background-color: var(--main-color);
+  margin: 15px auto;
+  cursor: pointer;
+}
+
+.pagination {
+  width: 350px;
+  margin: 0 auto;
+  padding-left: 10%;
+  display: flex;
+}
+
+.pageBtn {
+  padding: 10px;
+  margin: 0 3px;
+  color: #E63238;
+  background-color: #fff;
+  font-size: 16px;
+}
+.pageBtn.on {
+  background-color: #E63238 !important;
+  color: #fff;
+}/*# sourceMappingURL=AdminTheaters.css.map */
