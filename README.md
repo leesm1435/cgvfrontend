@@ -1,2 +1,2 @@
-# cgvfrontend
-cgv프로젝트 포론트엔드
+# CGV_Frontend
+2차 프로젝트 프론트엔드
