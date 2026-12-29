@@ -1,0 +1,320 @@
+#on {
+  background-color: var(--main-color);
+  color: #fff;
+}
+
+.MoviesTab {
+  display: flex;
+  justify-content: space-around;
+  width: 1200px;
+  height: 50px;
+  margin: var(--tab-space-top) auto var(--tab-space-bottom);
+}
+.MoviesTab > li {
+  box-sizing: border-box;
+  background-color: rgb(243, 237, 237);
+  border: 3px dotted blueviolet;
+  text-align: center;
+  border: 1px solid transparent;
+  align-items: center;
+  width: 100%;
+  display: block;
+}
+.MoviesTab .on {
+  background-color: var(--main-color);
+  color: #fff;
+}
+.MoviesTab > li + li {
+  margin-left: -1px;
+}
+.MoviesTab a {
+  display: block;
+  line-height: 48px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  width: 100%;
+}
+
+.MoviesTab > li:first-child {
+  box-shadow: inset 0 0 0 1px var(--tab-border-color);
+}
+
+@media screen and (min-width: 1025px) {
+  .MoviesTab {
+    justify-content: center;
+    border-bottom: 1px solid #ccc;
+  }
+  .MoviesTab > li {
+    border: none;
+    background: none;
+  }
+  .MoviesTab > li + li {
+    margin-left: 0;
+  }
+  .MoviesTab > li:first-child {
+    background: var(--main-color);
+  }
+  .MoviesTab > li:first-child > a {
+    color: #fff;
+  }
+  .MoviesTab > li > a {
+    line-height: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #555;
+  }
+  .MoviesTab > li:not(:first-child):hover > a {
+    color: var(--main-color);
+  }
+}
+.seeMore {
+  width: 96%;
+  height: 60px;
+  margin: 20px 1%;
+  background: var(--main-color);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  transition: all 0.3s;
+}
+.seeMore:hover {
+  background: #fff;
+  border: 1px solid var(--main-color);
+  color: var(--main-color);
+  cursor: pointer;
+}
+
+.Movies {
+  background-color: #f4f4f4;
+  width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+.Movies .MoviesUl {
+  display: flex;
+  flex-wrap: wrap;
+  width: 1200px;
+  margin: 0 auto;
+  justify-content: space-between;
+}
+.Movies .MoviesUl .movieBlock {
+  text-align: left;
+  position: relative;
+  width: 250px;
+  padding: 10px;
+  margin: 10px 1%;
+  border-radius: 10px;
+  background-color: rgba(168, 166, 166, 0.068);
+  box-shadow: 0px 0px 3px gray;
+}
+.Movies .MoviesUl .movieBlock .moviePoster {
+  position: relative;
+}
+.Movies .MoviesUl .movieBlock .moviePoster img {
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+  width: 100%;
+  max-height: 310px;
+  border-radius: 5px;
+}
+.Movies .MoviesUl .movieBlock .moviePoster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+  pointer-events: none;
+}
+.Movies .MoviesUl .movieBlock .moviesAge {
+  width: 20px;
+  height: 20px;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: bold;
+  background-color: green;
+  padding: 1px;
+  border-radius: 2px;
+}
+.Movies .MoviesUl .movieBlock .twelve {
+  background-color: yellow;
+  box-shadow: 0 0 1px rgb(141, 141, 3);
+  color: #fff;
+}
+.Movies .MoviesUl .movieBlock .fifteen {
+  background-color: orange;
+  box-shadow: 0 0 1px rgb(124, 82, 2);
+  color: #fff;
+}
+.Movies .MoviesUl .movieBlock .nineteen {
+  background-color: red;
+  box-shadow: 0 0 1px rgb(185, 4, 4);
+}
+.Movies .MoviesUl .movieBlock .movieAgeTextWrap {
+  align-items: center;
+  display: flex;
+  padding: 5px 0;
+  width: 100%;
+}
+.Movies .MoviesUl .movieBlock .movieAgeTextWrap .moviesTitle {
+  padding: 0 5px;
+  width: 80%;
+  height: 18px;
+  text-overflow: ellipsis;
+  white-space: no-wrap;
+  overflow: hidden;
+  color: #555;
+  font-weight: bold;
+  font-size: 18px;
+}
+.Movies .MoviesUl .movieBlock .movieButtonWrap {
+  width: 100%;
+  height: 36px;
+  margin: 5px 0 2px 0;
+  display: flex;
+  justify-content: space-between;
+}
+.Movies .MoviesUl .movieBlock .movieButtonWrap .moviesLike {
+  border-radius: 5px;
+  width: 23%;
+  height: 98%;
+  padding: 0 4px;
+  line-height: 36px;
+  text-overflow: ellipsis;
+  white-space: no-wrap;
+  overflow: hidden;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-color);
+  background-color: #fff;
+  border: 1px solid var(--main-color);
+}
+.Movies .MoviesUl .movieBlock .movieButtonWrap .Reservebutton {
+  border-radius: 5px;
+  width: 70%;
+  height: 100%;
+  border: none;
+  background-color: var(--main-color);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.Movies .MoviesUl .movieBlock .del_btn {
+  visibility: hidden;
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  top: 10px;
+  right: 10px;
+}
+.Movies .MoviesUl .movieBlock .on {
+  visibility: visible;
+}
+
+@media screen and (max-width: 1024px) {
+  .Movies {
+    width: 96%;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .Movies .MoviesTab {
+    width: 80vw;
+    height: 50px;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .Movies .MoviesTab > li {
+    margin-right: 10px;
+    width: 100px;
+    height: 50px;
+    border-radius: 25px;
+  }
+  .Movies .MoviesTab > li > a {
+    line-height: 48px;
+    font-size: 18px;
+  }
+  .Movies .MoviesUl {
+    display: grid;
+    grid-template-columns: repeat(3, 250px);
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    justify-content: center;
+    gap: 20px;
+    box-sizing: border-box;
+  }
+  .Movies .MoviesUl .movieBlock {
+    text-align: left;
+    position: relative;
+    width: auto;
+    padding: 10px;
+    margin: 10px 1%;
+    border-radius: 10px;
+    background-color: rgba(128, 128, 128, 0.253);
+    box-shadow: 1px 1px 3px gray;
+  }
+  .Movies .MoviesUl .movieBlock img {
+    width: 100%;
+    border-radius: 5px;
+  }
+  .Movies .MoviesUl .movieBlock .del_btn {
+    visibility: hidden;
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    top: 10px;
+    right: 10px;
+  }
+  .Movies .MoviesUl .movieBlock .on {
+    visibility: visible;
+  }
+}
+@media screen and (max-width: 767px) {
+  .seeMore {
+    height: 40px;
+    font-size: 16px;
+  }
+  .Movies {
+    overflow: hidden;
+  }
+  .Movies .MoviesTab {
+    margin-left: 0;
+    width: 500px;
+    height: 50px;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .Movies .MoviesTab > li {
+    margin-right: 10px;
+    width: 100px;
+    height: 50px;
+    border-radius: 25px;
+  }
+  .Movies .MoviesTab > li:first-child a {
+    color: #fff;
+  }
+  .Movies .MoviesTab > li > a {
+    line-height: 48px;
+    color: #777;
+  }
+  .Movies .MoviesUl .movieBlock .movieAgeTextWrap .moviesTitle {
+    color: #777;
+  }
+  .Movies .MoviesUl {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    justify-content: center;
+    gap: 10px;
+    box-sizing: border-box;
+  }
+}/*# sourceMappingURL=Movies.css.map */
