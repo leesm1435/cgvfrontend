@@ -12,7 +12,7 @@ function NoticeDetail() {
 
   const loadData = () => {
     axios
-      .get(`https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/notice/${n_no}`)
+      .get(`https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/notice/${n_no}`)
       .then((res) => {
         setData(res.data);
       })

@@ -5,7 +5,7 @@ import axios from 'axios';
 
 import '../../style/admin/AdminMovieForm.css';
 
-const API_URL = 'https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app';
+const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app';
 
 const TIME_LIST = [
   '09:30', '09:45', '11:00', '12:30',

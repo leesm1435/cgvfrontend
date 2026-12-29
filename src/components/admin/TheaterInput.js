@@ -3,7 +3,7 @@ import '../../style/admin/AdminTheaters.css'
 import axios from 'axios'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
-const API = 'https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/theater'
+const API = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/theater'
 
 const regions = {
   1: '서울',

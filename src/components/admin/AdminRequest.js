@@ -42,7 +42,7 @@ function AdminRequest() {
     setError('');
 
     try {
-      await axios.post('https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/adminrequest', {
+      await axios.post('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/adminrequest', {
         name:form.name,
         id:form.id,
         password:form.password

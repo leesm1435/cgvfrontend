@@ -14,7 +14,7 @@ function ThumbSlider() {
 
   // 백엔드에서 영화 10개 가져오기
   useEffect(() => {
-    axios.get('https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/movie')
+    axios.get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/movie')
       .then(res => setMovies(res.data))
       .catch(err => console.log(err))
   }, [])
@@ -23,7 +23,7 @@ function ThumbSlider() {
   const [stats, setStats] = useState(null)
 
   useEffect(() => {
-    axios.get('https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/movie/stats')
+    axios.get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/movie/stats')
       .then(res => {
         setStats(Array.isArray(res.data) ? res.data : false)
       })

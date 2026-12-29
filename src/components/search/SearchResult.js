@@ -14,7 +14,7 @@ function SearchResult() {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    axios.get('https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/movie')
+    axios.get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/movie')
       .then((res) => setMovies(res.data))
       .catch((err) => {
         console.log(err);

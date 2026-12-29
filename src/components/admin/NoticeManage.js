@@ -34,7 +34,7 @@ function NoticeManage() {
   // 공지사항 목록 불러오기
   const loadData = () => {
     axios
-      .get('https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/notice')
+      .get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/notice')
       .then((res) => {
         setData(res.data);
       })
@@ -49,7 +49,7 @@ function NoticeManage() {
   const deleteData = (n_no) => {
     if (window.confirm('정말로 삭제하시겠습니까?')) {
       axios
-        .delete(`https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/notice/${n_no}`)
+        .delete(`https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/notice/${n_no}`)
         .then(() => {
           alert('공지사항이 삭제되었습니다.');
           loadData();

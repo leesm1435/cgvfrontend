@@ -23,7 +23,7 @@ function NoticeForm() {
   useEffect(() => {
     if (isUpdate) {
       axios
-        .get(`https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/notice/${n_no}`)
+        .get(`https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/notice/${n_no}`)
         .then((res) => {
           console.log('서버 응답 값 : ', res.data);
 
@@ -54,7 +54,7 @@ function NoticeForm() {
     if (isUpdate) {
       // 공지사항 수정
       axios
-        .put(`https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/notice/${n_no}`, {
+        .put(`https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/notice/${n_no}`, {
           n_title: notice.n_title,
           n_content: notice.n_content
         })
@@ -67,7 +67,7 @@ function NoticeForm() {
     }  
     // 공지사항 등록
       axios
-        .post('https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/notice', notice)
+        .post('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/notice', notice)
         .then(() => {
           alert('공지사항 등록 성공');
           navigate('/admin/noticeManage');

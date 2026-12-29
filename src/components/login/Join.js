@@ -31,7 +31,7 @@ function Join() {
       return
     }
     try{
-      await axios.post('https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/register', {
+      await axios.post('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/register', {
         user_id:user.user_id,
         username:user.username,
         email:user.email,

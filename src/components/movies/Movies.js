@@ -13,7 +13,7 @@ function Movies() {
     const [movie, setMovie] = useState([])
 
     const loadData = ()=>{
-      axios.get('https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/movie')
+      axios.get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/movie')
       .then((res)=>{
         setMovie(res.data)
       })

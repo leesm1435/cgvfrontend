@@ -10,7 +10,7 @@ function Stores() {
 
   const loadData = () => {
     axios
-      .get('https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/store')
+      .get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/store')
       .then((res) => {
         setData(res.data)
       })
