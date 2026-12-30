@@ -76,7 +76,7 @@ function App() {
     <>
       {/* 이미지 경로 추가를 위한 basename 경로 */}
       <SearchProvider>
-      <BrowserRouter basename="/cgv">
+      <BrowserRouter basename={process.env.PUBLIC_URL}>
         <Routes>
 
           {/* 사용자 페이지 */}
