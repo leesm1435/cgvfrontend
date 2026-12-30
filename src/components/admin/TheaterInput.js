@@ -79,7 +79,7 @@ function TheaterInput() {
   return (
     <form onSubmit={handleSubmit} className='TheaterInput'>
       <Link to='/admin/theatermanage'>뒤로가기</Link>
-      <legend>{edit ? '극장 정보 수정' : '신규 극장 등록'}</legend>
+      <h2>{edit ? '극장 정보 수정' : '신규 극장 등록'}</h2>
       <div className="inputHolder">
         <label htmlFor="region">지역</label>
         <select name="region_no" id="region" value={form.region_no} onChange={handleChange} required>

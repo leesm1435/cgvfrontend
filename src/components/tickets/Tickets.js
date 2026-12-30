@@ -556,7 +556,7 @@ function Tickets() {
             {/* 영화 */}
             <div className="Tickets_movie">
               <h2>영화</h2>
-              <ul>
+              <div className="slider_box">
                 <button
                   type="button"
                   aria-label="이전"
@@ -570,7 +570,7 @@ function Tickets() {
                 </button>
 
                 <div className="slider_window">
-                  <div
+                  <ul
                     className="slider_track"
                     style={{
                       transform: `translateX(-${movieStartIndex * movieSlidePercent}%)`
@@ -589,7 +589,7 @@ function Tickets() {
                         />
                       </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
                 <button
@@ -605,13 +605,13 @@ function Tickets() {
                 >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
-              </ul>
+              </div>
             </div>
 
             {/* 지역 */}
             <div className="Tickets_region">
               <h2>지역</h2>
-              <ul>
+              <div className="slider_box">
                 <button
                   type="button"
                   aria-label="이전"
@@ -622,7 +622,7 @@ function Tickets() {
                 </button>
 
                 <div className="slider_window">
-                  <div
+                  <ul
                     className="slider_track"
                     style={{ transform: `translateX(-${regionStartIndex * 12.5}%)` }}
                   >
@@ -635,7 +635,7 @@ function Tickets() {
                         {region.region_name}
                       </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
                 <button
@@ -648,13 +648,13 @@ function Tickets() {
                 >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
-              </ul>
+              </div>
             </div>
 
             {/* 극장 */}
             <div className="Tickets_theater">
               <h2>극장</h2>
-              <ul>
+              <div className="slider_box">
                 <button
                   type="button"
                   aria-label="이전"
@@ -665,7 +665,7 @@ function Tickets() {
                 </button>
 
                 <div className="slider_window">
-                  <div
+                  <ul
                     className="slider_track"
                     style={{ transform: `translateX(-${theaterStartIndex * 12.5}%)` }}
                   >
@@ -678,7 +678,7 @@ function Tickets() {
                         {theater.theater_name}
                       </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
                 <button
@@ -691,7 +691,7 @@ function Tickets() {
                 >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
-              </ul>
+              </div>
             </div>
 
             {/* 상영관 */}
@@ -723,7 +723,7 @@ function Tickets() {
             {/* 날짜 */}
             <div className="Tickets_date">
               <h2>날짜</h2>
-              <ul>
+              <div className="slider_box">
                 <button
                   type="button"
                   aria-label="이전"
@@ -735,7 +735,7 @@ function Tickets() {
                 </button>
 
                 <div className="slider_window">
-                  <div
+                  <ul
                     className="slider_track"
                     style={{ transform: `translateX(-${dateStartIndex * 12.5}%)` }}
                   >
@@ -765,7 +765,7 @@ function Tickets() {
                         등록된 상영 날짜가 없습니다.
                       </li>
                     )}
-                  </div>
+                  </ul>
                 </div>
 
                 <button
@@ -779,7 +779,7 @@ function Tickets() {
                 >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
-              </ul>
+              </div>
             </div>
 
             {/* 시간 */}

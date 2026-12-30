@@ -402,7 +402,7 @@ function AdminMovieForm() {
   return (
     <>
       <section className="AdminMovieAdd">
-        <main className="content">
+        <div className="content">
 
           <h1>{isEdit ? '영화 정보 수정' : '신규 영화 등록'}</h1>
 
@@ -648,7 +648,7 @@ function AdminMovieForm() {
             </button>
 
           </form>
-        </main>
+        </div>
       </section>
     </>
   );
