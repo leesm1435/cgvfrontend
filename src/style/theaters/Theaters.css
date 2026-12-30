@@ -1,0 +1,473 @@
+@media screen and (min-width: 1025px) {
+  .theaters {
+    min-height: 80vh;
+    padding-top: var(--tab-space-top);
+    width: 100%;
+  }
+  .theaters > ul {
+    width: 1200px;
+    height: 50px;
+    border-bottom: 1px solid #ccc;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+  .theaters > ul > li {
+    cursor: pointer;
+    width: 600px;
+    box-sizing: border-box;
+    height: 50px;
+  }
+  .theaters > ul > li > button, .theaters > ul > li > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    text-align: center;
+    line-height: 50px;
+  }
+  .theaters > ul > li > a.active {
+    background: var(--main-color);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px var(--tab-border-color);
+  }
+  .theatersAllWrap {
+    width: 100%;
+    padding: 0px 0px 80px 0;
+  }
+  .theatersAllWrap .theaterCity {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    width: 1200px;
+    border-bottom: 1px solid gray;
+    border-left: 1px solid gray;
+    border-right: 1px solid gray;
+    margin: 0 auto;
+  }
+  .theatersAllWrap .theaterCity .theaterName {
+    display: contents;
+  }
+  .theatersAllWrap .theaterCity .theaterName > button {
+    height: 56px;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    box-shadow: inset -1px 0 #ddd;
+    background: #f7f7f7;
+    font: inherit;
+    font-size: 15px;
+    color: #555;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .theatersAllWrap .theaterCity .theaterName > button:hover {
+    color: var(--main-color);
+  }
+  .theatersAllWrap .theaterCity .theaterName.on > button {
+    background: var(--main-color);
+    color: #fff;
+    font-weight: bold;
+  }
+  .theatersAllWrap .theaterCity .theaterName .nameWrap {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 30px 20px 40px;
+    border-bottom: 1px solid #ddd;
+    box-sizing: border-box;
+  }
+  .theatersAllWrap .theaterCity .theaterName .nameWrap > li:nth-child(4n+1) {
+    border: none;
+  }
+  .theatersAllWrap .theaterCity .theaterName .nameWrap > li {
+    border-left: 1px solid gray;
+    padding: 10px 20px;
+    line-height: 1.5;
+    text-align: left;
+    color: #333;
+    cursor: pointer;
+  }
+  .theatersAllWrap .theaterCity .theaterName .nameWrap > li:hover {
+    color: var(--main-color);
+    text-decoration: underline;
+  }
+  .specialTheatersWrap h2 {
+    font-size: 40px;
+    padding: 30px 0 20px 0;
+  }
+  .specialTheatersWrap {
+    width: 100%;
+    text-align: center;
+  }
+  .specialTheatersWrap > ul {
+    padding-bottom: 50px;
+    width: 1200px;
+    margin: 0 auto;
+  }
+  .specialTheatersWrap > ul > li {
+    margin: 0 auto;
+    width: 900px;
+    height: 400px;
+    position: relative;
+    padding: 20px 0;
+    transition: 0.3s;
+  }
+  .specialTheatersWrap > ul > li:hover {
+    transform: scale(1.005);
+  }
+  .specialTheatersWrap > ul > li::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    border-radius: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%);
+    pointer-events: none;
+  }
+  .specialTheatersWrap > ul > li > img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0px 1px 5px #999;
+  }
+  .specialTheatersWrap > ul > li > .sSmallTitle {
+    z-index: 1;
+    text-align: left;
+    position: absolute;
+    color: rgba(255, 255, 255, 0.9176470588);
+    left: 40px;
+    bottom: 60px;
+    display: flex;
+    line-height: 20px;
+    font-size: 16px;
+    font-weight: 400;
+    flex-direction: column;
+  }
+  .specialTheatersWrap > ul > li > .sSmallTitle .sBigTitle {
+    color: #fff;
+    font-size: 30px;
+    line-height: 40px;
+    font-weight: bold;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .theaters {
+    padding-top: var(--tab-space-top);
+    width: 100%;
+    font-size: 0.875rem;
+    font-weight: bold;
+  }
+  .theaters > ul {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+  .theaters > ul > li {
+    height: 50px;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+    width: 50%;
+    box-sizing: border-box;
+    height: 50px;
+  }
+  .theaters > ul > li > a:hover {
+    color: var(--main-color);
+  }
+  .theaters > ul > li > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    text-align: center;
+    line-height: 50px;
+  }
+  .theaters > ul > li > a.active {
+    background: var(--main-color);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px var(--tab-border-color);
+  }
+  .theaters .theatersAllWrap {
+    width: 100%;
+    height: 100%;
+    min-height: 70vh;
+  }
+  .theaters .theatersAllWrap .theaterCity {
+    display: flex;
+    position: relative;
+    width: 90%;
+    margin: 0 auto;
+    justify-content: space-between;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .theaters .theatersAllWrap .theaterName {
+    position: static;
+    border: 1px solid gray;
+    height: 60px;
+    width: 100%;
+    line-height: 60px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .theaters .theatersAllWrap .theaterName > button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: none;
+    font: inherit;
+    color: #555;
+    cursor: pointer;
+  }
+  .theaters .theatersAllWrap .theaterName.on > button {
+    background: var(--main-color);
+    color: #fff;
+    font-weight: bold;
+  }
+  .theaters .theatersAllWrap .nameWrap {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    padding: 30px 0 50px;
+    border: 1px solid gray;
+  }
+  .theaters .theatersAllWrap .nameWrap > li {
+    width: 25%;
+    box-sizing: border-box;
+    line-height: 1.5;
+    padding: 10px 12px;
+    text-align: left;
+    border-left: 1px solid gray;
+  }
+  .theaters .theatersAllWrap .nameWrap > li:nth-child(4n+1) {
+    border: none;
+  }
+  .theaters .specialTheatersWrap {
+    width: 100%;
+    text-align: center;
+  }
+  .theaters .specialTheatersWrap h2 {
+    font-size: 40px;
+    padding: 30px 0 20px;
+  }
+  .theaters .specialTheatersWrap > ul {
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 50px;
+  }
+  .theaters .specialTheatersWrap > ul > li {
+    width: 96%;
+    height: 400px;
+    margin: 0 auto;
+    position: relative;
+    padding: 20px 0;
+    transition: 0.3s;
+  }
+  .theaters .specialTheatersWrap > ul > li:hover {
+    transform: scale(1.005);
+  }
+  .theaters .specialTheatersWrap > ul > li::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    border-radius: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%);
+    pointer-events: none;
+  }
+  .theaters .specialTheatersWrap > ul > li > img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 1px 5px #999;
+  }
+  .theaters .specialTheatersWrap .sSmallTitle {
+    z-index: 1;
+    position: absolute;
+    left: 40px;
+    bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.9176470588);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .theaters .specialTheatersWrap .sBigTitle {
+    color: #fff;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 40px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .theaters {
+    padding-top: var(--tab-space-top);
+    width: 100%;
+  }
+  .theaters > ul {
+    font-size: 0.875rem;
+    font-weight: bold;
+    width: 100%;
+    display: flex;
+  }
+  .theaters > ul > li {
+    border-bottom: 1px solid #333;
+    width: 50%;
+    box-sizing: border-box;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+  }
+  .theaters > ul > li > a.active {
+    display: block;
+    box-shadow: inset 0 0 0 1px var(--tab-border-color);
+    background-color: var(--main-color);
+    color: #fff;
+  }
+  .theaters .theatersAllWrap {
+    width: 100%;
+    height: 100%;
+  }
+  .theaters .theatersAllWrap .theaterCity {
+    margin: 0 auto;
+    width: 100%;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #333;
+  }
+  .theaters .theatersAllWrap .theaterCity .theaterName {
+    position: static;
+    width: 20%;
+    text-align: center;
+    height: 30px;
+    line-height: 30px;
+    background-color: var(--main-color);
+    border: 1px solid gray;
+  }
+  .theaters .theatersAllWrap .theaterCity .theaterName:last-child {
+    height: -moz-fit-content;
+    height: fit-content;
+    align-items: center;
+  }
+  .theaters .theatersAllWrap .theaterCity .theaterName > button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 12px;
+    word-break: keep-all;
+    color: #fff;
+    cursor: pointer;
+  }
+  .theaters .theatersAllWrap .theaterCity .theaterName.on > button {
+    background: #fff;
+    border: var(--main-color);
+    color: var(--main-color);
+    font-weight: bold;
+  }
+  .theaters .theatersAllWrap .theaterCity .theaterName .nameWrap {
+    position: absolute;
+    text-align: left;
+    width: 80%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    right: 0;
+    top: 0;
+  }
+  .theaters .theatersAllWrap .theaterCity .theaterName .nameWrap li {
+    position: relative;
+    top: 0;
+    height: 30px;
+    text-indent: 15px;
+    line-height: 30px;
+    border-top: 1px solid #fff;
+    border: 1px solid gray;
+    width: 100%;
+  }
+  .specialTheatersWrap h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    padding: 20px 0 0 0;
+  }
+  .specialTheatersWrap {
+    width: 100%;
+    text-align: center;
+  }
+  .specialTheatersWrap > ul {
+    padding-bottom: 50px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .specialTheatersWrap > ul > li {
+    margin: 0 auto;
+    width: 96%;
+    height: 200px;
+    position: relative;
+    padding: 10px 0;
+    transition: 0.3s;
+  }
+  .specialTheatersWrap > ul > li::after {
+    content: "";
+    position: absolute;
+    top: 1%;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    border-radius: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%);
+    pointer-events: none;
+  }
+  .specialTheatersWrap > ul > li > img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0px 1px 5px #999;
+  }
+  .specialTheatersWrap > ul > li > .sSmallTitle {
+    z-index: 1;
+    text-align: left;
+    position: absolute;
+    color: rgba(255, 255, 255, 0.9176470588);
+    left: 30px;
+    bottom: 40px;
+    display: flex;
+    line-height: 20px;
+    font-size: 16px;
+    font-weight: 400;
+    flex-direction: column;
+  }
+  .specialTheatersWrap > ul > li > .sSmallTitle .sBigTitle {
+    color: #fff;
+    font-size: 30px;
+    line-height: 40px;
+    font-weight: bold;
+  }
+}/*# sourceMappingURL=Theaters.css.map */

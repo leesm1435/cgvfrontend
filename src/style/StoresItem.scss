@@ -36,6 +36,32 @@
   color: #fff;
   padding: 5px 8px;
   font-size: 12px;
+  visibility: hidden;
+}
+.storesPage_list > li:nth-child(2) span,
+.storesPage_list > li:nth-child(1) span{
+  visibility: visible !important;
+  
+}
+.storesPage_list > li:nth-child(2) .new,
+.storesPage_list > li:nth-child(1) .new{
+  display: none;
+}
+.storesPage_list > li > a > .new {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: green;
+  color: #fff;
+  padding: 5px 8px;
+  font-size: 12px;
+  visibility: hidden;
+}
+.storesPage_list > li:nth-child(6) .new,
+.storesPage_list > li:nth-child(7) .new,
+.storesPage_list > li:nth-child(8) .new{
+  visibility: visible !important;
+
 }
 
 /* 상품명 */
@@ -56,9 +82,9 @@
 /* 상품 가격 */
 .Stores_itemPrice {
   color: #333;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: bold;
   border-top: 1px solid #ccc;
-  margin: 0 10px;
+  margin: 10px 10px 0px 10px;
   padding: 10px 0;
 }

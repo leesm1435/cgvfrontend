@@ -96,7 +96,7 @@
   transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 .stores_page > .storesPage_wrap > .storesPage_list > li:hover {
-  transform: translateY(-7px);
+  transform: translateY(-2px);
   border-color: var(--main-color);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
 }

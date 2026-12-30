@@ -1,0 +1,91 @@
+.searchResult {
+  width: 1200px;
+  max-width: 90%;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 60px 0 80px;
+  color: #191919;
+}
+
+.searchResult h2 {
+  margin: 0 0 30px;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.searchResult .searchMessage {
+  padding: 60px 0;
+  text-align: center;
+  color: #888;
+}
+
+.searchResult .searchGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.searchResult .searchGrid li {
+  display: flex;
+  flex-direction: column;
+}
+
+.searchResult .searchGrid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.searchResult .searchGrid h3 {
+  margin: 12px 0 4px;
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.searchResult .searchGrid p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #888;
+}
+
+.searchResult .searchGrid button {
+  margin-top: auto;
+  height: 44px;
+  border: 1px solid var(--main-color);
+  border-radius: 10px;
+  background: var(--main-color);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.searchResult .searchGrid button:hover {
+  background: #fff;
+  color: var(--main-color);
+}
+
+@media (max-width: 1024px) {
+  .searchResult .searchGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .searchResult {
+    padding: 30px 0 50px;
+  }
+
+  .searchResult h2 {
+    font-size: 22px;
+  }
+
+  .searchResult .searchGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+}
