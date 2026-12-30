@@ -65,20 +65,20 @@
 .Tickets .Tickets_date {
   margin-bottom: 12px;
 }
-.Tickets .Tickets_movie > ul,
-.Tickets .Tickets_region > ul,
-.Tickets .Tickets_theater > ul,
-.Tickets .Tickets_date > ul {
+.Tickets .Tickets_movie > .slider_box,
+.Tickets .Tickets_region > .slider_box,
+.Tickets .Tickets_theater > .slider_box,
+.Tickets .Tickets_date > .slider_box {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 0;
   list-style: none;
 }
-.Tickets .Tickets_movie > ul > button,
-.Tickets .Tickets_region > ul > button,
-.Tickets .Tickets_theater > ul > button,
-.Tickets .Tickets_date > ul > button {
+.Tickets .Tickets_movie > .slider_box > button,
+.Tickets .Tickets_region > .slider_box > button,
+.Tickets .Tickets_theater > .slider_box > button,
+.Tickets .Tickets_date > .slider_box > button {
   flex-shrink: 0;
   width: 40px;
   height: 40px;
@@ -90,21 +90,21 @@
   cursor: pointer;
   transition: 0.2s;
 }
-.Tickets .Tickets_movie > ul > button:hover:not(:disabled),
-.Tickets .Tickets_region > ul > button:hover:not(:disabled),
-.Tickets .Tickets_theater > ul > button:hover:not(:disabled),
-.Tickets .Tickets_date > ul > button:hover:not(:disabled) {
+.Tickets .Tickets_movie > .slider_box > button:hover:not(:disabled),
+.Tickets .Tickets_region > .slider_box > button:hover:not(:disabled),
+.Tickets .Tickets_theater > .slider_box > button:hover:not(:disabled),
+.Tickets .Tickets_date > .slider_box > button:hover:not(:disabled) {
   border-color: #e71a0f;
   color: #ff5148;
   background: #30232a;
 }
-.Tickets .Tickets_movie > ul > button.disabled, .Tickets .Tickets_movie > ul > button:disabled,
-.Tickets .Tickets_region > ul > button.disabled,
-.Tickets .Tickets_region > ul > button:disabled,
-.Tickets .Tickets_theater > ul > button.disabled,
-.Tickets .Tickets_theater > ul > button:disabled,
-.Tickets .Tickets_date > ul > button.disabled,
-.Tickets .Tickets_date > ul > button:disabled {
+.Tickets .Tickets_movie > .slider_box > button.disabled, .Tickets .Tickets_movie > .slider_box > button:disabled,
+.Tickets .Tickets_region > .slider_box > button.disabled,
+.Tickets .Tickets_region > .slider_box > button:disabled,
+.Tickets .Tickets_theater > .slider_box > button.disabled,
+.Tickets .Tickets_theater > .slider_box > button:disabled,
+.Tickets .Tickets_date > .slider_box > button.disabled,
+.Tickets .Tickets_date > .slider_box > button:disabled {
   opacity: 0.3;
   cursor: default;
 }
@@ -567,16 +567,16 @@
   .Tickets .Tickets_date {
     margin-bottom: 20px;
   }
-  .Tickets .Tickets_movie > ul,
-  .Tickets .Tickets_region > ul,
-  .Tickets .Tickets_theater > ul,
-  .Tickets .Tickets_date > ul {
+  .Tickets .Tickets_movie > .slider_box,
+  .Tickets .Tickets_region > .slider_box,
+  .Tickets .Tickets_theater > .slider_box,
+  .Tickets .Tickets_date > .slider_box {
     gap: 8px;
   }
-  .Tickets .Tickets_movie > ul > button,
-  .Tickets .Tickets_region > ul > button,
-  .Tickets .Tickets_theater > ul > button,
-  .Tickets .Tickets_date > ul > button {
+  .Tickets .Tickets_movie > .slider_box > button,
+  .Tickets .Tickets_region > .slider_box > button,
+  .Tickets .Tickets_theater > .slider_box > button,
+  .Tickets .Tickets_date > .slider_box > button {
     width: 36px;
     height: 36px;
     font-size: 0.875rem;
@@ -681,3 +681,8 @@
     font-size: 0.875rem;
   }
 }/*# sourceMappingURL=Tickets.css.map */
+.Tickets .slider_track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
