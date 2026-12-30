@@ -9,12 +9,11 @@ import {
   faMinus
 } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
-import './Tickets.css';
+import '../../style/tickets/Tickets.css';
 
 const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app';
 
 function Tickets() {
-  // DB 데이터
   const navigate = useNavigate();
 
   // 메인 슬라이드에서 넘어온 영화 번호
@@ -89,7 +88,7 @@ function Tickets() {
     };
 
     window.addEventListener('resize', handleResize);
-    
+
     return () => {
       window.removeEventListener('resize', handleResize);
     };
@@ -104,9 +103,19 @@ function Tickets() {
 
   // 이미지 경로
   const getPosterPath = (poster) => {
-    return poster
-      ? `${process.env.PUBLIC_URL}/images/movieposter/${poster}`
-      : '';
+    if (!poster) return '';
+
+    // 이미 전체 URL인 경우
+    if (poster.startsWith('http')) return poster;
+
+    // 백엔드 서버 이미지 폴더
+    return `${API_URL}/images/movieposter/${poster}`;
+  };
+
+  // 이미지 오류 시 대체 이미지
+  const handleImageError = (e) => {
+    e.target.onerror = null;
+    e.target.src = '/images/no-image.png';
   };
 
   // 1. 최초 영화와 지역 불러오기
@@ -128,13 +137,18 @@ function Tickets() {
           0,
           movieList.findIndex((movie) => movie.no === requestedMovieNo)
         );
+
         const visibleCount = window.innerWidth <= 767 ? 3 : 5;
 
         setSelectedMovie(movieList[requestedIndex] || null);
-        // 선택한 영화가 포스터 목록에 보이도록 이동
+
         setMovieStartIndex(
-          Math.max(0, Math.min(requestedIndex, movieList.length - visibleCount))
+          Math.max(
+            0,
+            Math.min(requestedIndex, movieList.length - visibleCount)
+          )
         );
+
         setSelectedRegion(regionList[0] || null);
       } catch (error) {
         console.error('영화 또는 지역 목록 불러오기 실패:', error);
@@ -421,8 +435,6 @@ function Tickets() {
 
   // 좌석 선택
   const handleToggleSeat = (seatId) => {
-
-    // 임시 배치 좌석, 이미 예약된 좌석 선택 불가
     if (
       disabledSeats.includes(seatId) ||
       reservedSeats.includes(seatId) ||
@@ -474,14 +486,16 @@ function Tickets() {
       return;
     }
 
-    // 로그인한 회원 아이디 가져오기
     const userId = localStorage.getItem('username');
 
     if (!userId) {
       alert('로그인이 필요합니다.');
       return;
     }
-
+    if(!window.confirm('결제하시겠습니까?')){
+      return
+    }
+    alert('결제 완료')
     try {
       await axios.post(`${API_URL}/bookings`, {
         screening_no: selectedScreening.screening_no,
@@ -504,7 +518,6 @@ function Tickets() {
       if (error.response?.status === 409) {
         alert('이미 예약된 좌석이 포함되어 있습니다. 좌석을 다시 선택해주세요.');
 
-        // 중복 예약 발생 시 예약 좌석 다시 조회
         try {
           const res = await axios.get(
             `${API_URL}/bookings/seats/${selectedScreening.screening_no}`
@@ -572,6 +585,7 @@ function Tickets() {
                         <img
                           src={getPosterPath(movie.movie_poster)}
                           alt={movie.movie_title}
+                          onError={handleImageError}
                         />
                       </li>
                     ))}
@@ -829,6 +843,7 @@ function Tickets() {
                 <img
                   src={getPosterPath(selectedMovie.movie_poster)}
                   alt={selectedMovie.movie_title}
+                  onError={handleImageError}
                 />
               )}
 
@@ -902,16 +917,9 @@ function Tickets() {
                   seatCols.map((col) => {
                     const seatId = `${row}${col}`;
 
-                    // 임시 배치 좌석
                     const isLayoutDisabled = disabledSeats.includes(seatId);
-
-                    // DB 예약 완료 좌석
                     const isReserved = reservedSeats.includes(seatId);
-
-                    // 내가 선택한 좌석
                     const isSelected = tempSeats.includes(seatId);
-
-                    // 최종 비활성화 여부
                     const isDisabled = isLayoutDisabled || isReserved;
 
                     return (

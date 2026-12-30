@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router';
 import axios from 'axios';
-import './MainNotice.css';
+import '../../style/main/MainNotice.css';
 
 function MainNotice() {
   const navigate = useNavigate();

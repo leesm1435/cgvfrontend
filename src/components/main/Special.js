@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import './Main.css'
+import '../../style/main/Main.css'
 import { Link } from 'react-router-dom'
 import special from '../../data/premiumTheaters.json'
 

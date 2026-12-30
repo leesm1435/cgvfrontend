@@ -28,6 +28,7 @@ function AdminMovieForm() {
 
   // 2. 포스터 상태
   const [posterName, setPosterName] = useState('');
+  const [posterFile, setPosterFile] = useState(null);
   const [posters, setPosters] = useState([]);
 
   // 3. 지역 및 극장 목록
@@ -76,18 +77,15 @@ function AdminMovieForm() {
 
   // 7. 수정 페이지라면 기존 영화 정보 가져오기
   useEffect(() => {
-    if (!no) return;
+    if (!no || theaterList.length === 0) return;
 
     const getMovieData = async () => {
       try {
         setEditLoading(true);
 
-        // 영화 번호로 기존 영화 정보 조회
         const res = await axios.get(`${API_URL}/movie/${no}`);
-
         const movie = res.data.movie || res.data;
 
-        // 영화 기본 정보 입력
         setTitle(movie.movie_title || '');
         setPlot(movie.movie_synopsis || '');
 
@@ -100,17 +98,18 @@ function AdminMovieForm() {
         setRating(movie.movie_rating || '15세 관람가');
         setTrailerUrl(movie.trailer_url || '');
 
-        // 기존 포스터 정보
+        // 기존 포스터 유지
         const poster = movie.movie_poster || '';
 
         setPosterName(poster);
+        setPosterFile(null);
 
         setPosters(
           poster
             ? [
                 poster.startsWith('http')
                   ? poster
-                  : `${process.env.PUBLIC_URL}/images/movieposter/${poster}`
+                  : `${API_URL}/images/movieposter/${poster}`
               ]
             : []
         );
@@ -124,7 +123,7 @@ function AdminMovieForm() {
         setSelectedDates(movie.selectedDates || []);
         setSelectedTimes(movie.selectedTimes || []);
 
-        // 선택된 극장의 상영관 정보 가져오기
+        // 선택된 극장의 상영관 정보
         const auditoriumResults = await Promise.all(
           theaterNos.map(async (theaterNo) => {
             const result = await axios.get(
@@ -163,18 +162,26 @@ function AdminMovieForm() {
       }
     };
 
-    // 극장 목록이 준비된 다음 실행
-    if (theaterList.length > 0) {
-      getMovieData();
-    }
+    getMovieData();
   }, [no, theaterList]);
 
-  // 8. 지역 선택
+  // 8. 컴포넌트 종료 및 미리보기 변경 시 URL 정리
+  useEffect(() => {
+    return () => {
+      posters.forEach((url) => {
+        if (url.startsWith('blob:')) {
+          URL.revokeObjectURL(url);
+        }
+      });
+    };
+  }, [posters]);
+
+  // 9. 지역 선택
   const handleRegionChange = (e) => {
     setSelectedRegion(e.target.value);
   };
 
-  // 9. 극장 선택 및 해제
+  // 10. 극장 선택 및 해제
   const handleTheaterToggle = async (theater) => {
     const theaterNo = Number(theater.theater_no);
 
@@ -212,7 +219,7 @@ function AdminMovieForm() {
     }
   };
 
-  // 10. 상영관 선택 및 해제
+  // 11. 상영관 선택 및 해제
   const handleAuditoriumToggle = (auditoriumNo) => {
     auditoriumNo = Number(auditoriumNo);
 
@@ -225,7 +232,7 @@ function AdminMovieForm() {
     });
   };
 
-  // 11. 날짜 및 시간 선택
+  // 12. 날짜 및 시간 선택
   const handleToggle = (value, list, setList) => {
     if (list.includes(value)) {
       setList(list.filter((item) => item !== value));
@@ -234,30 +241,74 @@ function AdminMovieForm() {
     }
   };
 
-  // 12. 포스터 파일 선택
+  // 13. 포스터 파일 선택
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
 
     if (!file) return;
 
-    // 파일 이름 저장
-    setPosterName(file.name);
+    // 허용 이미지 형식 확인
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/gif',
+      'image/webp'
+    ];
 
-    // 기존 미리보기 URL 해제
-    if (posters[0]?.startsWith('blob:')) {
-      URL.revokeObjectURL(posters[0]);
+    if (!allowedTypes.includes(file.type)) {
+      alert('JPG, PNG, GIF, WEBP 이미지 파일만 선택할 수 있습니다.');
+      e.target.value = '';
+      return;
     }
 
-    // 화면에서만 미리보기
-    setPosters([URL.createObjectURL(file)]);
+    // 파일 크기 확인 (5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      alert('이미지는 5MB 이하만 업로드할 수 있습니다.');
+      e.target.value = '';
+      return;
+    }
+
+    // 미리보기 URL 생성
+    const previewUrl = URL.createObjectURL(file);
+
+    setPosters([previewUrl]);
+    setPosterFile(file);
+
+    // 업로드 전에는 원본 파일명을 표시
+    setPosterName(file.name);
+
+    // 같은 파일을 다시 선택할 수 있도록 초기화
+    e.target.value = '';
   };
 
-  // 13. 선택한 지역의 극장만 표시
+  // 14. 선택한 지역의 극장만 표시
   const filteredTheaters = theaterList.filter(
     (theater) => String(theater.region_no) === selectedRegion
   );
 
-  // 14. 영화 등록 및 수정
+  // 15. 포스터를 백엔드에 업로드
+  const uploadPoster = async () => {
+    // 새 파일을 선택하지 않았다면 기존 포스터 이름 유지
+    if (!posterFile) {
+      return posterName;
+    }
+
+    const imageData = new FormData();
+
+    // 백엔드 multer 설정의 upload.single('poster')와 동일해야 함
+    imageData.append('poster', posterFile);
+
+    // 백엔드 업로드 API 호출
+    const res = await axios.post(
+      `${API_URL}/movie/upload-poster`,
+      imageData
+    );
+
+    // 백엔드에서 저장한 실제 파일명 반환
+    return res.data.posterName;
+  };
+
+  // 16. 영화 등록 및 수정
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -266,7 +317,7 @@ function AdminMovieForm() {
       return;
     }
 
-    if (!posterName) {
+    if (!posterFile && !posterName) {
       alert('포스터 파일을 선택하세요.');
       return;
     }
@@ -289,12 +340,16 @@ function AdminMovieForm() {
     try {
       setLoading(true);
 
-      const formData = {
+      // 1. 포스터 이미지 업로드
+      const uploadedPosterName = await uploadPoster();
+
+      // 2. 영화 정보 구성
+      const movieData = {
         title,
         plot,
         releaseDate: releaseDate || null,
         rating,
-        posterName,
+        posterName: uploadedPosterName,
         trailerUrl,
         selectedTheaters,
         selectedAuditoriums,
@@ -302,22 +357,21 @@ function AdminMovieForm() {
         selectedTimes
       };
 
+      // 3. 영화 등록 또는 수정
       let res;
 
       if (isEdit) {
-        // 기존 영화 수정
         res = await axios.put(
           `${API_URL}/movie/${no}`,
-          formData
+          movieData
         );
 
         alert('영화 수정이 완료되었습니다.');
 
       } else {
-        // 신규 영화 등록
         res = await axios.post(
           `${API_URL}/movie`,
-          formData
+          movieData
         );
 
         alert(
@@ -325,7 +379,7 @@ function AdminMovieForm() {
         );
       }
 
-      // 목록 페이지로 이동
+      // 4. 목록 페이지 이동
       navigate('/admin/moviemanage');
 
     } catch (err) {
@@ -333,6 +387,7 @@ function AdminMovieForm() {
 
       alert(
         err.response?.data?.message ||
+        err.response?.data?.error ||
         '영화 저장 중 오류가 발생했습니다.'
       );
     } finally {
@@ -364,6 +419,7 @@ function AdminMovieForm() {
               )}
             </div>
 
+            {/* 이미지 파일 선택 */}
             <div className="file-input-row">
               <label htmlFor="posterUpload" className="file-btn">
                 파일선택
@@ -372,7 +428,7 @@ function AdminMovieForm() {
               <input
                 id="posterUpload"
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/gif,image/webp"
                 onChange={handleFileChange}
                 hidden
               />

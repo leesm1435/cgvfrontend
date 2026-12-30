@@ -4,10 +4,21 @@ import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
-import './ThumbSlider.css'
+import '../../style/main/ThumbSlider.css'
 
 function ThumbSlider() {
   const navigate = useNavigate()
+
+  // 로그인한 사용자만 예매 화면으로 이동
+  const reserve = movieNo => {
+    if (!localStorage.getItem('username')) {
+      alert('로그인이 필요한 기능입니다')
+      navigate('/login')
+      return
+    }
+    navigate('/tickets', { state: { movieNo } })
+  }
+
   const [movies, setMovies] = useState([])
   const [main, setMain] = useState(null)
   const [thumbs, setThumbs] = useState(null)
@@ -17,6 +28,7 @@ function ThumbSlider() {
     axios.get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/movie')
       .then(res => setMovies(res.data))
       .catch(err => console.log(err))
+      
   }, [])
 
   // 영화별 평점, 누적관객수 (null = 불러오는 중, false = 실패)
@@ -130,7 +142,7 @@ function ThumbSlider() {
             <button
               type='button'
               className='reserveBtn'
-              onClick={() => navigate('/tickets', { state: { movieNo: movie.no } })}
+              onClick={() => reserve(movie.no)}
             >
               예매하기
             </button>

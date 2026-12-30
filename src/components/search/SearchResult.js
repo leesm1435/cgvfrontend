@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { SearchContext } from '../../context/SearchContext';
-import './SearchResult.css';
+import '../../style/search/SearchResult.css';
 
 // 띄어쓰기와 대소문자는 무시하고 비교
 const normalize = (text) => String(text || '').replace(/\s/g, '').toLowerCase();

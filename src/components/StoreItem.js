@@ -8,7 +8,8 @@ function StoreItem({ item }) {
       <li>
         <Link to='/'>
           <img src={`${process.env.PUBLIC_URL}/images/${item.store_img}`} alt={item.store_name} />
-          {item.best && <span>BEST</span>}
+          <span>BEST</span>
+          <span className='new'>NEW</span>
           <p className='Stores_itemName'>{item.store_name}</p>
           <p className='Stores_itemInfo'>{item.store_info}</p>
           <p className='Stores_itemPrice'>{Number(item.store_price).toLocaleString()}원</p>

@@ -17,7 +17,7 @@ import {
   faTrash
 } from '@fortawesome/free-solid-svg-icons';
 
-import './TicketInfo.css';
+import '../../style/tickets/TicketInfo.css';
 
 const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app';
 
@@ -30,6 +30,23 @@ function TicketInfo() {
   // 페이지네이션
   const [currentPage, setCurrentPage] = useState(1);
   const itemPerPage = 1;
+
+  // 영화 포스터 이미지 경로
+  const getPosterPath = (poster) => {
+    if (!poster) return '';
+
+    // 이미 전체 URL인 경우
+    if (poster.startsWith('http')) return poster;
+
+    // 백엔드 서버 이미지 폴더
+    return `${API_URL}/images/movieposter/${poster}`;
+  };
+
+  // 이미지 오류 시 대체 이미지
+  const handleImageError = (e) => {
+    e.target.onerror = null;
+    e.target.src = '/images/no-image.png';
+  };
 
   // 예매 내역 불러오기
   useEffect(() => {
@@ -149,6 +166,7 @@ function TicketInfo() {
     <section className='ticketinfo'>
       <div className='ticketinfo_inner'>
 
+        {/* 메인으로 이동 */}
         <Link to="/">
           <p className='back'>
             <FontAwesomeIcon icon={faChevronLeft} />
@@ -156,6 +174,7 @@ function TicketInfo() {
           </p>
         </Link>
 
+        {/* CGV 로고 - 프론트엔드 public 경로 유지 */}
         <img
           src={`${process.env.PUBLIC_URL}/images/Logo.png`}
           alt='CGV 로고'
@@ -171,10 +190,11 @@ function TicketInfo() {
           currentBookings.map((booking) => (
             <div className='box' key={booking.booking_no}>
 
-              {/* 영화 포스터 */}
+              {/* 영화 포스터 - 백엔드 이미지 경로 */}
               <img
-                src={`${process.env.PUBLIC_URL}/images/movieposter/${booking.movie_poster}`}
+                src={getPosterPath(booking.movie_poster)}
                 alt={booking.movie_title}
+                onError={handleImageError}
               />
 
               <div>

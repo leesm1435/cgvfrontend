@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react'
-import './Join.css'
+import '../../style/login/Join.css'
 import { faAngleRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import axios from 'axios';
