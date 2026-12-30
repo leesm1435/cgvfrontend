@@ -1,5 +1,5 @@
 
-import './App.css';
+import './style/App.css';
 import './style/Reset.css';
 import './style/common.css';
 
@@ -42,6 +42,7 @@ import NoticeManage from './components/admin/NoticeManage';
 import NoticeForm from './components/admin/NoticeForm';
 import NoticeDetail from './components/NoticeDetail';
 import NotFound from './components/NotFound';
+import Movieinfo from './components/movies/Movieinfo.js';
 
 // 404페이지
 
@@ -89,6 +90,7 @@ function App() {
             <Route path='/tickets' element={<Tickets />} />
             <Route path='/ticketinfo' element={<TicketInfo />} />
             <Route path='/movies' element={<Movies />} />
+            <Route path="/movie/:no" element={<Movieinfo />} />
             <Route path='/search' element={<SearchResult />} />
             <Route path='/theaters' element={<Theaters />}>
               <Route index element={<TheatersAll />} />
