@@ -91,8 +91,8 @@ export default function MainContent() {
                   : false
               }
 
-              allowTouchMove={isMobile}
-              simulateTouch={isMobile}
+              allowTouchMove={false}
+              simulateTouch={false}
               loop={isMobile}
             >
 

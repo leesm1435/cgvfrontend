@@ -290,7 +290,7 @@
       // flex-wrap: wrap;
       li{
         display: flex;
-        width: 50px;
+        width: 70px;
         img{
           width: 100%;
         }
@@ -320,32 +320,30 @@
     .movieWrap{
       justify-content: space-around;
       >li{
+        // @include testbox(red);
         height: 60px;
         width: 60px;
         border-radius: 100%;
       }
+      
     }
   }
 .helpWrap{
   width: 96%;
-  padding-bottom: 80px;
   margin: 0 auto;
-  // @include testbox(red);
   .helpInner{
     width: 80%;
-    height: 210px;
+    height: 100%;
+    margin: 0 auto 30px auto;
     ul{
-      height: auto;
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, auto);
       gap: 50px;
       row-gap: 0;
       justify-content: center;
-      height: 300px;
-      flex-wrap: wrap;
+      // height: 300px;
       li{
-        height: 30px;
         padding: 0 5%;
         img{
           height: 100%;
@@ -358,4 +356,45 @@
     }
   }
 }
+}
+
+/* 590px 이하: 원 사이 간격을 고정하고 탭만 가로 스크롤 */
+@media screen and (max-width:590px) {
+  /* 아래 사진이 탭과 함께 밀리지 않도록 기준을 section으로 옮김 */
+  .specialWrap {
+    position: relative;
+  }
+  .specialWrap .movieWrap {
+    position: static;
+    justify-content: flex-start;
+    gap: 14.9px;
+    padding-left: 7px;
+    padding-right: 7px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    .textWrap{
+      p{
+        font-size: 12px !important;
+        width: 300px !important;
+
+      }
+      .sSmallTitle{
+        .sBigTitle{          
+          font-size: 30px !important;
+        }
+      }
+    }
+  }
+  .specialWrap .movieWrap::-webkit-scrollbar {
+    display: none;
+  }
+  .specialWrap .movieWrap > li {
+    flex: 0 0 60px;
+  }
+  .specialWrap .movieWrap > li > a {
+    top: auto;
+    bottom: 6px;
+  }
 }

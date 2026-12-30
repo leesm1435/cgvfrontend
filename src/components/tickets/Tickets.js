@@ -13,7 +13,6 @@ import './Tickets.css';
 
 const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app';
 
-
 function Tickets() {
   // DB 데이터
   const navigate = useNavigate();

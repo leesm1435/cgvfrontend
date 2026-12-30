@@ -20,6 +20,7 @@ import {
 import './TicketInfo.css';
 
 const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app';
+
 function TicketInfo() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);

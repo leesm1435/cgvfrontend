@@ -224,7 +224,7 @@
   .gallery .mainSwiper {
     flex: none;
     width: 100%;
-    height: 1064px;
+    height: 960px;
   }
 
   .gallery .mainSwiper .swiper-slide {
@@ -299,5 +299,13 @@
 
   .gallery .reserveBtn {
     margin: 28px 0 0;
+  }
+}
+
+/* 모바일: 슬라이드 위를 밀어도 페이지가 스크롤되게 함 */
+@media screen and (max-width:767px) {
+  .gallery .mainSwiper,
+  .gallery .thumbSwiper {
+    touch-action: auto;
   }
 }

@@ -10,7 +10,7 @@ function Help() {
           <li><img src={`${process.env.PUBLIC_URL}/images/03-one-on-one-inquiry.svg`} alt="" /><p>1:1 문의</p></li>
           <li><img src={`${process.env.PUBLIC_URL}/images/04-group-rental-inquiry.svg`} alt="" /><p>단체/대관 문의</p></li>
           <li><img src={`${process.env.PUBLIC_URL}/images/05-lost-and-found.svg`} alt="" /><p>분실물 문의/접수</p></li>
-          <li><img src={`${process.env.PUBLIC_URL}/images/06-premium-theater-booking.svg`} alt="" /><p>프리미엄관 대관예매</p></li>
+          <li><img src={`${process.env.PUBLIC_URL}/images/06-premium-theater-booking.svg`} alt="" /><p>프리미엄관 <br/>대관예매</p></li>
         </ul>
       </div>
     </div>

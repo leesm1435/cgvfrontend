@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { use, useState } from 'react'
 import './NonMember.css'
 import { Link, useNavigate } from "react-router-dom";
 import { faAngleRight } from "@fortawesome/free-solid-svg-icons";
@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 function NonMember() {
   const navigate = useNavigate();
+  const [nonMembers, setNonMembers]= useState([])
   return (
     <>
       <main>

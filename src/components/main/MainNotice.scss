@@ -119,6 +119,10 @@
   .MainNotice {
     width: 100%;
     margin-top: 20px;
+    .notice_top{
+      max-width: 90%;
+      margin: 0 auto;
+    }
   }
 
   .MainNotice .notice_no {

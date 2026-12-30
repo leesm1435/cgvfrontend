@@ -12,7 +12,6 @@ function TheaterManage() {
   const loadData=()=>{
     axios
     .get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/theater')
-    
     .then(res=>{setTData(res.data.theaters)})
     .catch(err=>console.log(err))
   }

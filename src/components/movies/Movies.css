@@ -94,8 +94,8 @@
   text-align: center;
 }
 .Movies .MoviesUl {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
   width: 1200px;
   margin: 0 auto;
   justify-content: space-between;
@@ -285,17 +285,26 @@
     overflow: hidden;
   }
   .Movies .MoviesTab {
+    box-sizing: border-box;
     margin-left: 0;
-    width: 500px;
+    width: 100%;
     height: 50px;
     display: flex;
     justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .Movies .MoviesTab::-webkit-scrollbar {
+    display: none;
   }
   .Movies .MoviesTab > li {
+    flex: 0 0 100px;
     margin-right: 10px;
-    width: 100px;
     height: 50px;
     border-radius: 25px;
+    white-space: nowrap;
   }
   .Movies .MoviesTab > li:first-child a {
     color: #fff;
