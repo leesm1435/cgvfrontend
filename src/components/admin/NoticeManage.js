@@ -138,10 +138,15 @@ function NoticeManage() {
                 currentItems.map((notice) => (
                   <tr key={notice.n_no}>
                     <td>{notice.n_no}</td>
-                    <td>{notice.n_title}</td>
+                    <td 
+                    style={{
+                      cursor:'pointer'
+                    }}
+                    onClick={() => navigate(`/admin/noticeManage/${notice.n_no}`)}>{notice.n_title}</td>
                     <td>{notice.n_date.substring(0, 10)}</td>
                     <td>
                       <button
+                        id='details'
                         className='btn notice_update_btn'
                         onClick={() => navigate(`/admin/noticeManage/${notice.n_no}`)}
                       >

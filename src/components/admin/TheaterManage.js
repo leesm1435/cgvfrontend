@@ -93,10 +93,26 @@ function TheaterManage() {
             {currentItem.map((item)=>(
               <tr key={item.theater_no}>
                 <td>{item.theater_no}</td>
-                <td>{regions[item.region_no]}</td>
-                <td>{item.theater_name}</td>
-                <td>{item.theater_address}</td>
-                <td>{item.theater_tel}</td>
+                <td 
+                style={{
+                  cursor:'pointer'
+                }}
+                onClick={()=>{navigate(`/admin/TheaterUpdate/${item.theater_no}`)}}>{regions[item.region_no]}</td>
+                <td 
+                style={{
+                  cursor:'pointer'
+                }}
+                onClick={()=>{navigate(`/admin/TheaterUpdate/${item.theater_no}`)}}>{item.theater_name}</td>
+                <td 
+                style={{
+                  cursor:'pointer'
+                }}
+                onClick={()=>{navigate(`/admin/TheaterUpdate/${item.theater_no}`)}}>{item.theater_address}</td>
+                <td 
+                style={{
+                  cursor:'pointer'
+                }}
+                onClick={()=>{navigate(`/admin/TheaterUpdate/${item.theater_no}`)}}>{item.theater_tel}</td>
                 <td>
                   <button className='btn theater_update_btn' onClick={()=>{navigate(`/admin/TheaterUpdate/${item.theater_no}`)}}>수정</button>
                   &nbsp;
@@ -108,7 +124,7 @@ function TheaterManage() {
         </table>
         <div className="pagination">
 
-        <button className={`pageBtn ${currentPage<=1? '':'on'}`}
+        <button className={`pageBtn ${currentPage<=1? '':'page_move_btn'}`}
           disabled={currentPage === 1}
           onClick={()=>{setCurrentPage(currentPage-1)}}>이전</button>
         {
@@ -123,7 +139,7 @@ function TheaterManage() {
 
         <button 
         onClick={()=>{setCurrentPage(currentPage+1)}}
-        className={`pageBtn ${currentPage>=totalPage? '':'on'}`}
+        className={`pageBtn ${currentPage>=totalPage? '':'page_move_btn'}`}
         disabled={currentPage === totalPage}>다음</button>
         {/* <div>{currentPage}/{totalPage}</div> */}
         </div>

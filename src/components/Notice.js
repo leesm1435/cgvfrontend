@@ -42,6 +42,11 @@ function Notice() {
     loadData();
   }, []);
 
+  // 오늘 등록된 공지인지 확인 (서버 날짜는 이미 한국 시간)
+  const isToday = (date) =>
+    Boolean(date) &&
+    String(date).substring(0, 10) === new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+
   // 제목 검색
   const filterData = data.filter((item) =>
     String(item.n_title || '').toLowerCase().includes(keyword.toLowerCase())
@@ -109,6 +114,9 @@ function Notice() {
                     <td>
                       <Link to={`/notice/${notice.n_no}`}>
                         {notice.n_title}
+                        {isToday(notice.n_date) && (
+                          <img src={`${process.env.PUBLIC_URL}/new.gif`} alt="new" width="16" height="16" style={{ marginLeft: 4, verticalAlign: 'middle' }} />
+                        )}
                       </Link>
                     </td>
 
