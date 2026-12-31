@@ -34,24 +34,15 @@
   border: 2px solid #636262;
   box-sizing: border-box;
 }
-.LP_wrap > form > input[type=text] {
-  padding: 0px 10px;
-}
-.LP_wrap > form > input[type=text]::-moz-placeholder {
-  color: #8d8d8d;
-  font-size: 16px;
-}
-.LP_wrap > form > input[type=text]::placeholder {
-  color: #8d8d8d;
-  font-size: 16px;
-}
+.LP_wrap > form > input[type=text],
 .LP_wrap > form > input[type=password] {
   padding: 0px 10px;
 }
-.LP_wrap > form > input[type=password]::-moz-placeholder {
+.LP_wrap > form > input[type=text]::-moz-placeholder, .LP_wrap > form > input[type=password]::-moz-placeholder {
   color: #8d8d8d;
   font-size: 16px;
 }
+.LP_wrap > form > input[type=text]::placeholder,
 .LP_wrap > form > input[type=password]::placeholder {
   color: #8d8d8d;
   font-size: 16px;
@@ -129,9 +120,11 @@
   border: none;
   width: 60px;
   height: 60px;
-  background: #fff;
+  padding: 0;
+  background: transparent;
 }
 .LP_wrap > form > .LP_easyList > li > button > img {
+  display: block;
   width: 100%;
 }
 
@@ -145,7 +138,7 @@
   .LP_wrap > .LP_backPage {
     display: block;
     background: var(--main-color);
-    padding: 10px 10px;
+    padding: 10px;
     color: #fff;
     border-radius: 5px;
     border: none;
@@ -154,9 +147,6 @@
     top: 50px;
     left: 10%;
     cursor: pointer;
-  }
-  .LP_wrap > .LP_h1 {
-    display: none;
   }
   .LP_wrap > form {
     width: 60%;
@@ -173,7 +163,7 @@
     display: block;
     text-align: left;
     font-size: 16px;
-    padding: 40px 0px 10px 0px;
+    padding: 40px 0px 10px;
     text-indent: 5px;
   }
   .LP_wrap > form > input {
@@ -183,24 +173,15 @@
     border: 2px solid #636262;
     box-sizing: border-box;
   }
-  .LP_wrap > form > input[type=text] {
-    padding: 0px 10px;
-  }
-  .LP_wrap > form > input[type=text]::-moz-placeholder {
-    color: #8d8d8d;
-    font-size: 16px;
-  }
-  .LP_wrap > form > input[type=text]::placeholder {
-    color: #8d8d8d;
-    font-size: 16px;
-  }
+  .LP_wrap > form > input[type=text],
   .LP_wrap > form > input[type=password] {
     padding: 0px 10px;
   }
-  .LP_wrap > form > input[type=password]::-moz-placeholder {
+  .LP_wrap > form > input[type=text]::-moz-placeholder, .LP_wrap > form > input[type=password]::-moz-placeholder {
     color: #8d8d8d;
     font-size: 16px;
   }
+  .LP_wrap > form > input[type=text]::placeholder,
   .LP_wrap > form > input[type=password]::placeholder {
     color: #8d8d8d;
     font-size: 16px;
@@ -253,7 +234,7 @@
     align-items: center;
     justify-content: center;
     gap: 25px;
-    margin: 30px 0px 10px 0px;
+    margin: 30px 0px 10px;
   }
   .LP_wrap > form > .LP_easyTitle > span {
     flex: 1;
@@ -278,9 +259,11 @@
     border: none;
     width: 60px;
     height: 60px;
-    background: #fff;
+    padding: 0;
+    background: transparent;
   }
   .LP_wrap > form > .LP_easyList > li > button > img {
+    display: block;
     width: 100%;
   }
 }
@@ -294,7 +277,7 @@
   .LP_wrap > .LP_backPage {
     display: block;
     background: var(--main-color);
-    padding: 10px 10px;
+    padding: 10px;
     color: #fff;
     border-radius: 5px;
     border: none;
@@ -303,9 +286,6 @@
     top: 50px;
     left: 5%;
     cursor: pointer;
-  }
-  .LP_wrap > .LP_h1 {
-    display: none;
   }
   .LP_wrap > form {
     width: 70%;
@@ -322,7 +302,7 @@
     display: block;
     text-align: left;
     font-size: 15px;
-    padding: 30px 0px 10px 0px;
+    padding: 30px 0px 10px;
     text-indent: 5px;
   }
   .LP_wrap > form > input {
@@ -332,24 +312,15 @@
     border: 2px solid #636262;
     box-sizing: border-box;
   }
-  .LP_wrap > form > input[type=text] {
-    padding: 0px 10px;
-  }
-  .LP_wrap > form > input[type=text]::-moz-placeholder {
-    color: #8d8d8d;
-    font-size: 14px;
-  }
-  .LP_wrap > form > input[type=text]::placeholder {
-    color: #8d8d8d;
-    font-size: 14px;
-  }
+  .LP_wrap > form > input[type=text],
   .LP_wrap > form > input[type=password] {
     padding: 0px 10px;
   }
-  .LP_wrap > form > input[type=password]::-moz-placeholder {
+  .LP_wrap > form > input[type=text]::-moz-placeholder, .LP_wrap > form > input[type=password]::-moz-placeholder {
     color: #8d8d8d;
     font-size: 0.9rem;
   }
+  .LP_wrap > form > input[type=text]::placeholder,
   .LP_wrap > form > input[type=password]::placeholder {
     color: #8d8d8d;
     font-size: 0.9rem;
@@ -390,7 +361,7 @@
     display: block;
     text-decoration: none;
     color: #333;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
   }
   .LP_wrap > form > a {
     display: inline-block;
@@ -404,7 +375,7 @@
     align-items: center;
     justify-content: center;
     gap: 11%;
-    margin: 25px 0px 10px 0px;
+    margin: 25px 0px 10px;
   }
   .LP_wrap > form > .LP_easyTitle > span {
     flex: 1;
@@ -429,9 +400,11 @@
     border: none;
     width: 50px;
     height: 50px;
-    background: #fff;
+    padding: 0;
+    background: transparent;
   }
   .LP_wrap > form > .LP_easyList > li > button > img {
+    display: block;
     width: 100%;
   }
 }/*# sourceMappingURL=Login.css.map */

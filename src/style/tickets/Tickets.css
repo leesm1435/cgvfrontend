@@ -119,6 +119,9 @@
   align-items: center;
   transition: transform 0.3s ease;
   will-change: transform;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .Tickets .slider_track > li {
   flex: 0 0 20%;
@@ -681,8 +684,3 @@
     font-size: 0.875rem;
   }
 }/*# sourceMappingURL=Tickets.css.map */
-.Tickets .slider_track {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}

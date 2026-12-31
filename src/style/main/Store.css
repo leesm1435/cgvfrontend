@@ -2,14 +2,9 @@
   width: 100%;
   background: #f4f4f4;
 }
-@media screen and (min-width: 1025px) {
-  .M_MC_Store {
-    min-height: 100vh;
-    height: 100vh;
-  }
-}
 .M_MC_Store {
-  margin-bottom: 100px;
+  margin-top: 50px;
+  margin-bottom: 50px;
   display: flex;
   align-items: center;
 }
@@ -107,11 +102,9 @@
   cursor: pointer;
 }
 .M_MC_Store .M_MC_Store_inner .Store_banner {
-  transform: translateY(50px);
+  margin: 60px auto 20px;
   display: block;
-  width: 800px;
-  height: 100px;
-  margin: 0 auto;
+  width: 1200px;
 }
 .M_MC_Store .M_MC_Store_inner .Store_banner img {
   display: block;
@@ -152,9 +145,8 @@
     height: 180px;
   }
   .M_MC_Store .M_MC_Store_inner .Store_banner {
-    width: 96%;
+    width: 100%;
     height: auto;
-    transform: translateY(30px);
   }
   .M_MC_Store .M_MC_Store_inner .Store_banner img {
     width: 100%;

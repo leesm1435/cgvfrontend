@@ -1,14 +1,14 @@
 @charset "UTF-8";
 .specialWrap {
-  margin-top: var(--title-space);
   width: 100%;
 }
 @media screen and (min-width: 1025px) {
   .specialWrap {
-    height: 70vh;
+    height: 800px;
   }
 }
 .specialWrap {
+  margin-top: 50px;
   display: flex;
   justify-content: center;
   flex-direction: column;

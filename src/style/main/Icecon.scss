@@ -51,9 +51,9 @@ figure span {
 
 .M_MC_Icecon{
   
-  @media screen and (min-width:1025px){ min-height: 100vh; height: 100vh; }
+  @media screen and (min-width:1025px){  height: 800px;  }
   width: 100%;
-  background: #f4f4f4;
+  margin-top: 50px;
   // padding: var(--section-space) 0 0;
   display:flex;
   align-items: center;

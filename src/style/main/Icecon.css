@@ -27,13 +27,12 @@ figure span.badge_m {
 
 @media screen and (min-width: 1025px) {
   .M_MC_Icecon {
-    min-height: 100vh;
-    height: 100vh;
+    height: 800px;
   }
 }
 .M_MC_Icecon {
   width: 100%;
-  background: #f4f4f4;
+  margin-top: 50px;
   display: flex;
   align-items: center;
 }

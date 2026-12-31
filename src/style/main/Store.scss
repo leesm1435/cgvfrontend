@@ -8,11 +8,9 @@
   // background: linear-gradient(180deg, rgba(244, 244, 244, 1) 50%, rgba(244, 244, 244, 0) 100%);
 
   @media screen and (min-width: 1025px) {
-    min-height: 100vh;
-    height: 100vh;
   }
-
-  margin-bottom: 100px;
+  margin-top: 50px;
+  margin-bottom: 50px;
   display: flex;
   align-items: center;
 
@@ -128,11 +126,9 @@
 
     // 배너
     .Store_banner {
-      transform: translateY(50px);
+      margin: 60px auto 20px;
       display: block;
-      width: 800px;
-      height: 100px;
-      margin: 0 auto;
+      width: 1200px;
 
       img {
         display: block;
@@ -190,10 +186,8 @@
       }
 
       .Store_banner {
-        width: 96%;
+        width: 100%;
         height: auto;
-        transform: translateY(30px);
-
         img {
           width: 100%;
           height: auto;

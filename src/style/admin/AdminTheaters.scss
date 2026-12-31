@@ -174,20 +174,41 @@
   }
 }
 .pagination{
-  width: 350px;
-  margin: 0 auto;
-  padding-left: 10%;
-  display: flex;
+  width: 100%;
+    min-height: 35px;
+    margin: 30px auto;
+    display: flex
+;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
 }
 .pageBtn{
-  padding: 10px;
-  margin: 0 3px;
-  color:#E63238;
-  background-color: #fff;
-  font-size: 16px;
+  
+  min-width: 35px;
+      height: 35px;
+      padding: 0 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background: #f0f0f0;
+      color: #333;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+      flex-shrink: 0;
   &.on{
-    background-color:#E63238 !important;
-    color: #fff;
-    
+        background: #E63238;
+        color: #fff;
+        border: 1px solid #E63238;
+        font-weight: bold;
   }
 }
+.page_move_btn {
+      background: #333;
+      color: #fff;
+      border: 1px solid #333;
+
+      &:hover {
+        background: #555;
+      }
+    }
