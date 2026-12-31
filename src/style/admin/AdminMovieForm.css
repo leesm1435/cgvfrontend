@@ -4,21 +4,21 @@
   text-align: center;
   margin: 50px 0px 20px 0px;
 }
-.AdminMovieAdd main > h1 {
+.AdminMovieAdd .content > h1 {
   font-size: 40px;
   font-weight: bold;
 }
-.AdminMovieAdd main .movie-form {
+.AdminMovieAdd .content .movie-form {
   margin: 50px auto 0;
   width: 800px;
   text-align: left;
 }
-.AdminMovieAdd main .movie-form label {
+.AdminMovieAdd .content .movie-form label {
   font-size: 20px;
   display: block;
   margin: 10px 0px;
 }
-.AdminMovieAdd main .movie-form .poster-box {
+.AdminMovieAdd .content .movie-form .poster-box {
   width: 160px;
   height: 220px;
   margin-bottom: 20px;
@@ -28,13 +28,13 @@
   justify-content: center;
   align-items: center;
 }
-.AdminMovieAdd main .movie-form .poster-box img {
+.AdminMovieAdd .content .movie-form .poster-box img {
   width: 100%;
   height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
 }
-.AdminMovieAdd main .movie-form .poster-box .poster-empty {
+.AdminMovieAdd .content .movie-form .poster-box .poster-empty {
   width: 100%;
   height: 100%;
   background: #d9d9d9;
@@ -44,10 +44,10 @@
   color: #888;
   font-size: 14px;
 }
-.AdminMovieAdd main .movie-form .file-input-row {
+.AdminMovieAdd .content .movie-form .file-input-row {
   margin-bottom: 20px;
 }
-.AdminMovieAdd main .movie-form .file-input-row .file-btn {
+.AdminMovieAdd .content .movie-form .file-input-row .file-btn {
   display: inline-block;
   font-size: 14px;
   margin: 0 10px 0 0;
@@ -57,32 +57,32 @@
   border-radius: 5px;
   cursor: pointer;
 }
-.AdminMovieAdd main .movie-form .file-input-row .file-name {
+.AdminMovieAdd .content .movie-form .file-input-row .file-name {
   font-size: 14px;
 }
-.AdminMovieAdd main .movie-form .form-group {
+.AdminMovieAdd .content .movie-form .form-group {
   padding: 10px 0;
   display: flex;
   flex-direction: column;
 }
-.AdminMovieAdd main .movie-form .form-group input,
-.AdminMovieAdd main .movie-form .form-group select {
+.AdminMovieAdd .content .movie-form .form-group input,
+.AdminMovieAdd .content .movie-form .form-group select {
   width: 100%;
   height: 40px;
   margin-bottom: 20px;
   box-sizing: border-box;
 }
-.AdminMovieAdd main .movie-form .form-group textarea {
+.AdminMovieAdd .content .movie-form .form-group textarea {
   width: 100%;
   font-size: 16px;
   font-weight: 500;
   margin-bottom: 20px;
   box-sizing: border-box;
 }
-.AdminMovieAdd main .movie-form .form-group .chip-group {
+.AdminMovieAdd .content .movie-form .form-group .chip-group {
   margin: 0 0 20px;
 }
-.AdminMovieAdd main .movie-form .form-group .chip-group button {
+.AdminMovieAdd .content .movie-form .form-group .chip-group button {
   width: 120px;
   height: 40px;
   margin: 5px;
@@ -91,12 +91,12 @@
   border-radius: 5px;
   cursor: pointer;
 }
-.AdminMovieAdd main .movie-form .form-group .chip-group button.active {
+.AdminMovieAdd .content .movie-form .form-group .chip-group button.active {
   background: var(--main-color);
   border-color: var(--main-color);
   color: #fff;
 }
-.AdminMovieAdd main .movie-form .submit-btn {
+.AdminMovieAdd .content .movie-form .submit-btn {
   width: 100%;
   height: 50px;
   border: none;
