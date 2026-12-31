@@ -206,7 +206,6 @@ export default function Header() {
   };
 
 
-
   ///==================검색을 할때 useContext를써서 전체영화에 있는 정보를 가져와서 검색 결게에 나오게하기================/// 
   return (
     <>
@@ -287,7 +286,7 @@ export default function Header() {
 
           {/* 마이페이지 */}
           <Link
-            to="/ticketinfo"
+            to={!username? '/login':'/ticketinfo'}
             className="myPage"
             aria-label="예매 내역 확인"
           >
